@@ -9,7 +9,7 @@ insert into categoria (nome) values
 ('Eletrodomésticos');
 
 insert into produto (nome, preco, descricao) values
-('Smartphone', 1500.00, 'Smartphone com 4GB de RAM e 128GB de armazenamento'),
+('Smartphone', 1501.00, 'Smartphone com 4GB de RAM e 128GB de armazenamento'),
 ('Sofá', 1200.00, 'Sofá de 3 lugares com tecido impermeável'),
 ('Geladeira', 2500.00, 'Geladeira frost-free com 380 litros de capacidade');
 
