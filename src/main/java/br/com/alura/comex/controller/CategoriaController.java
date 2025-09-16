@@ -3,12 +3,16 @@ package br.com.alura.comex.controller;
 import br.com.alura.comex.dao.CategoriaDao;
 import br.com.alura.comex.model.Categoria;
 import br.com.alura.comex.model.dto.CadastroCategoriaRequest;
+import br.com.alura.comex.model.dto.ListaCategoriaDTO;
 import br.com.alura.comex.repository.CategoriaRepository;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
+import java.util.stream.Collectors;
 
 @RestController
 @RequestMapping("/categorias")
@@ -20,10 +24,12 @@ public class CategoriaController {
     private CategoriaRepository categoriaRepository;
 
     @GetMapping
-    public Object listarTodos() {
+    public List<ListaCategoriaDTO> listarTodos() {
 
         //return categoriaDao.listaTodos();
-        return categoriaDao.listaTodos();
+        //return categoriaDao.listaTodos().stream().map(ListaCategoriaDTO::new).collect(Collectors.toList());
+
+        return categoriaRepository.findByAtivoTrue().stream().map(ListaCategoriaDTO::new).collect(Collectors.toList());
 
     }
 

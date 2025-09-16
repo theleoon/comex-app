@@ -3,6 +3,8 @@ package br.com.alura.comex.service;
 import br.com.alura.comex.model.Categoria;
 import br.com.alura.comex.model.Produto;
 import br.com.alura.comex.model.dto.CadastroProdutoRequest;
+import br.com.alura.comex.model.dto.ListaCategoriaDTO;
+import br.com.alura.comex.model.dto.ListaProdutoDTO;
 import br.com.alura.comex.repository.CategoriaRepository;
 import br.com.alura.comex.repository.ProdutoRepository;
 import br.com.alura.comex.service.exception.ValidacaoException;
@@ -11,8 +13,10 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.HashSet;
+import java.util.List;
 import java.util.Optional;
 import java.util.Set;
+import java.util.stream.Collectors;
 
 @Service
 public class ProdutoService {
@@ -24,9 +28,9 @@ public class ProdutoService {
     private CategoriaRepository categoriaRepository;
 
 
-    public Object listarTodosProdutos() {
+    public List<ListaProdutoDTO> listarTodosProdutos() {
 
-        return produtoRepository.findAll();
+        return produtoRepository.findAll().stream().map(ListaProdutoDTO::new).toList();
 
     }
 
@@ -51,7 +55,7 @@ public class ProdutoService {
 
     private void verificarCategorias(Set<Long> idsCategorias) {
 
-        long countCategoriasExistentes = categoriaRepository.countByIdIn(idsCategorias);
+        long countCategoriasExistentes = categoriaRepository.contarAtivosComIdsEspecificos(idsCategorias);
 
         // Se a contagem for diferente do tamanho da lista, uma ou mais categorias não existem.
         if (countCategoriasExistentes != idsCategorias.size()) {
