@@ -9,8 +9,9 @@ public class DatabaseUtils {
     public static Long recuperaIdGerado(PreparedStatement comando) {
         try {
             ResultSet rs = comando.getGeneratedKeys();
+            //System.out.println();
             if (rs.next()) {
-                return rs.getLong(1);
+                return rs.getLong(rs.findColumn("id"));
             }
 
             return null;

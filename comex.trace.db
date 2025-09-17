@@ -1,0 +1,10 @@
+2025-09-15 14:35:51.848454-03:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "CATEGORIA" not found (this database is empty); SQL statement:
+insert into categoria (nome) values (?) [42104-232]
+2025-09-15 14:37:14.120733-03:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "CLIENTE" not found (this database is empty); SQL statement:
+insert into cliente
+   (nome, email, tel, cpf, logradouro, bairro, cidade, uf, cep)
+values
+   (?, ?, ?, ?, ?, ?, ?, ?, ?)
+ [42104-232]

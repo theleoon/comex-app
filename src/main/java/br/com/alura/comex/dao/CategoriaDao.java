@@ -1,5 +1,7 @@
 package br.com.alura.comex.dao;
 
+import br.com.alura.comex.db.ConnectionFactory;
+import br.com.alura.comex.db.DatabaseUtils;
 import br.com.alura.comex.model.Categoria;
 
 import java.sql.*;
@@ -41,11 +43,12 @@ public class CategoriaDao {
     }
 
     public void cadastra(Categoria categoria) {
-        String sql = "insert into categoria (nome) values (?)";
+        String sql = "insert into categoria (nome,ativa) values (?,?)";
 
         try (PreparedStatement comando = conexao.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
-            comando.setString(5, categoria.getNome());
-
+            comando.setString(1, categoria.getNome());
+            comando.setBoolean(2, categoria.getAtiva());
+            
             comando.execute();
 
             Long idGerado = DatabaseUtils.recuperaIdGerado(comando);

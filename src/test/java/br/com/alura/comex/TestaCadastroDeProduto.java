@@ -1,5 +1,9 @@
 package br.com.alura.comex;
 
+import br.com.alura.comex.dao.ProdutoDao;
+import br.com.alura.comex.model.Categoria;
+import br.com.alura.comex.model.Produto;
+
 public class TestaCadastroDeProduto {
 
     public static void main(String[] args) {
@@ -11,7 +15,7 @@ public class TestaCadastroDeProduto {
         Categoria categoria = new Categoria();
         categoria.setId(4L);
 
-        produto.adicionaCategoria(categoria);
+        produto.setCategoria(categoria);
 
         ProdutoDao produtoDao = new ProdutoDao();
         produtoDao.cadastra(produto);
@@ -23,8 +27,8 @@ public class TestaCadastroDeProduto {
         System.out.println("NOME: " + produtoConsultado.getNome());
         System.out.println("CATEGORIAS:");
 
-        for (Categoria cat : produtoConsultado.getCategorias()) {
-            System.out.println("  " + cat.getId() + " => " + cat.getNome());
-        }
+        Categoria cat = produtoConsultado.getCategoria();
+        System.out.println("  " + cat.getId() + " => " + cat.getNome());
+        
     }
 }

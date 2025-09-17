@@ -1,5 +1,7 @@
 package br.com.alura.comex.dao;
 
+import br.com.alura.comex.db.ConnectionFactory;
+import br.com.alura.comex.db.DatabaseUtils;
 import br.com.alura.comex.model.Categoria;
 import br.com.alura.comex.model.Produto;
 
@@ -16,18 +18,20 @@ public class ProdutoDao {
     }
 
     public void cadastra(Produto produto) {
-        String sql = "insert into produto (nome, descricao, preco) values (?, ?, ?)";
+        String sql = "insert into produto (nome, descricao, preco, estoque, categoria_id) values (?, ?, ?, ?, ?)";
 
         try (PreparedStatement comando = conexao.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
             comando.setString(1, produto.getNome());
             comando.setString(2, produto.getDescricao());
             comando.setDouble(3, produto.getPreco());
+            comando.setLong(4, produto.getEstoque());
+            comando.setLong(5, produto.getCategoria().getId());
 
             comando.execute();
             Long idGerado = DatabaseUtils.recuperaIdGerado(comando);
             produto.setId(idGerado);
 
-            insereCategoriasProduto(produto);
+            //insereCategoriasProduto(produto);
         } catch (SQLException e) {
             throw new RuntimeException("Erro ao salvar produto.", e);
         }
@@ -92,7 +96,7 @@ public class ProdutoDao {
                 if (!resultSet.wasNull()) {
                     Categoria categoria = monta(categoriaId, resultSet);
 
-                    produto.adicionaCategoria(categoria);
+                    produto.setCategoria(categoria);
                 }
             }
 
@@ -119,11 +123,11 @@ public class ProdutoDao {
 
         try (PreparedStatement comando = conexao.prepareStatement(sql)) {;
 
-            for (Categoria categoria : produto.getCategorias()) {
+            Categoria categoria = produto.getCategoria();
                 comando.setLong(1, produto.getId());
                 comando.setLong(2, categoria.getId());
                 comando.execute();
-            }
+            
         } catch (SQLException e) {
             throw new RuntimeException("Erro ao salvar categorias do produto.", e);
         }
@@ -152,7 +156,7 @@ public class ProdutoDao {
                 if (!resultSet.wasNull()) {
                     Categoria categoria = monta(categoriaId, resultSet);
 
-                    produto.adicionaCategoria(categoria);
+                    produto.setCategoria(categoria);
                 }
             }
 

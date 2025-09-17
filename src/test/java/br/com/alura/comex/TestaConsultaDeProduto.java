@@ -2,6 +2,10 @@ package br.com.alura.comex;
 
 import java.util.List;
 
+import br.com.alura.comex.dao.ProdutoDao;
+import br.com.alura.comex.model.Categoria;
+import br.com.alura.comex.model.Produto;
+
 public class TestaConsultaDeProduto {
 
     public static void main(String[] args) {
@@ -13,9 +17,8 @@ public class TestaConsultaDeProduto {
             System.out.println("NOME: " + produto.getNome());
 
             System.out.println("CATEGORIAS:");
-            for (Categoria categoria : produto.getCategorias()) {
-                System.out.println("  " + categoria.getId() + " => " + categoria.getNome());
-            }
+            Categoria categoria = produto.getCategoria();
+            System.out.println("  " + categoria.getId() + " => " + categoria.getNome());
 
             System.out.println("========================================");
             System.out.println();
