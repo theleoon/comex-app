@@ -1,18 +1,29 @@
 package br.com.alura.comex.model;
 
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.OneToOne;
+import jakarta.persistence.Table;
 
+@Entity
+@Table(name = "PRODUTO")
 public class Produto {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
     private String nome;
-    private String descricao;
-
     private double preco;
-    private List<Categoria> categorias = new ArrayList<>();
+    private String descricao;
+    private Integer estoque;
 
+    @OneToOne
+    private Categoria categoria;
+
+    public Produto() {}
 
     public Long getId() {
         return id;
@@ -46,19 +57,20 @@ public class Produto {
         this.preco = preco;
     }
 
-    public List<Categoria> getCategorias() {
-        return Collections.unmodifiableList(categorias);
+    public Categoria getCategoria() {
+        return categoria;
     }
 
-    public void adicionaCategoria(Categoria categoria) {
-        // verifica se a categoria já foi adicionada com base no id
-        for (Categoria categoriaDaLista : categorias) {
-            if (categoriaDaLista.getId().equals(categoria.getId())) {
-                return;
-            }
-        }
+    public void setCategoria(Categoria categoria) {
+        this.categoria = categoria;
+    }
 
-        this.categorias.add(categoria);
+    public Integer getEstoque() {
+        return estoque;
+    }
+
+    public void setEstoque(Integer estoque) {
+        this.estoque = estoque;
     }
 
     @Override
@@ -68,7 +80,8 @@ public class Produto {
                 ", nome='" + nome + '\'' +
                 ", descricao='" + descricao + '\'' +
                 ", preco=" + preco +
-                ", categorias=" + categorias +
+                ", estoque=" + estoque +
+                ", categoria=" + categoria.getId() +
                 '}';
     }
 }
