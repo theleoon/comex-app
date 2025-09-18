@@ -1,18 +1,13 @@
 package br.com.alura.comex.controller;
 
-import br.com.alura.comex.model.Categoria;
-import br.com.alura.comex.model.Produto;
-import br.com.alura.comex.model.dto.CadastroCategoriaRequest;
 import br.com.alura.comex.model.dto.CadastroProdutoRequest;
-import br.com.alura.comex.repository.CategoriaRepository;
-import br.com.alura.comex.repository.ProdutoRepository;
+import br.com.alura.comex.model.dto.ListaProdutoDTO;
 import br.com.alura.comex.service.ProdutoService;
-import br.com.alura.comex.service.exception.ValidacaoException;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.util.UriComponentsBuilder;
 
 import java.util.Optional;
 
@@ -24,25 +19,36 @@ public class ProdutoController {
     ProdutoService produtoService;
 
     @GetMapping
-    public Object listarTodos() {
+    public ResponseEntity listarTodos() {
 
         //return categoriaDao.listaTodos();
-        return produtoService.listarTodosProdutos();
+        return ResponseEntity.ok(produtoService.listarTodosProdutos());
+
+    }
+
+    @GetMapping("/{id}")
+    public ResponseEntity listarTodos(@PathVariable Long id) {
+
+        Optional<ListaProdutoDTO> produtoDTO = produtoService.getProdutoDetalheById(id);
+
+        if(produtoDTO.isPresent()){
+            return ResponseEntity.ok(produtoDTO.get());
+        } else {
+            return ResponseEntity.notFound().build();
+        }
 
     }
 
     @PostMapping
-    public ResponseEntity<Object> cadastrarProduto(@RequestBody @Valid CadastroProdutoRequest dados) {
+    public ResponseEntity<ListaProdutoDTO> cadastrarProduto(@RequestBody @Valid CadastroProdutoRequest dados, UriComponentsBuilder uriBuilder) {
 
         System.out.println(dados);
 
-        Optional<Produto> produtoAdicionado;
+        var produtoAdicionado = produtoService.cadastrarProduto(dados);
 
-        produtoAdicionado = produtoService.cadastrarProduto(dados);
+        var uri = uriBuilder.path("/produtos/{id}").buildAndExpand(produtoAdicionado.getId()).toUri();
 
-        return produtoAdicionado.<ResponseEntity<Object>>map(
-                produto -> ResponseEntity.status(HttpStatus.CREATED).body(produto))
-                .orElseGet(() -> ResponseEntity.internalServerError().build());
+        return ResponseEntity.created(uri).body(new ListaProdutoDTO(produtoAdicionado));
 
     }
 

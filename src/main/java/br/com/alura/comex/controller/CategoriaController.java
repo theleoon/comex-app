@@ -26,9 +26,6 @@ public class CategoriaController {
     @GetMapping
     public List<ListaCategoriaDTO> listarTodos() {
 
-        //return categoriaDao.listaTodos();
-        //return categoriaDao.listaTodos().stream().map(ListaCategoriaDTO::new).collect(Collectors.toList());
-
         return categoriaRepository.findByAtivoTrue().stream().map(ListaCategoriaDTO::new).collect(Collectors.toList());
 
     }
@@ -39,7 +36,7 @@ public class CategoriaController {
         System.out.println(dados);
 
         if(categoriaRepository.existsByNome(dados.nome())){
-            return new ResponseEntity<>("Categoria similar ou igual já cadastrada", HttpStatus.CONFLICT);
+            return new ResponseEntity<>("Falha no cadastro: Categoria similar ou igual já cadastrada!", HttpStatus.CONFLICT);
         }
 
         Categoria nova = new Categoria(dados);

@@ -11,7 +11,7 @@ import java.util.Set;
 public record CadastroProdutoRequest (
 
         @NotBlank
-        @Size(min = 2)
+        @Size(min = 2, message = "Nome deve conter ao menos 2 caracteres")
         String nome,
 
         @NotNull
@@ -24,6 +24,6 @@ public record CadastroProdutoRequest (
         @Min(value = 0)
         BigInteger qtd_estoque,
 
-        @NotEmpty
+        @NotEmpty(message = "Deve conter ao menos uma categoria válida")
         Set<Long> id_categorias) {
 }

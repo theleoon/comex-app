@@ -1,4 +1,4 @@
-package br.com.alura.comex.service.exception;
+package br.com.alura.comex.infra.exception;
 
 public class ValidacaoException extends RuntimeException{
 
