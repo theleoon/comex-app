@@ -1,99 +1,48 @@
 package br.com.alura.comex.model;
 
+import jakarta.persistence.*;
+import lombok.*;
 
+@Entity
+@Getter
+@NoArgsConstructor
+@AllArgsConstructor
+@EqualsAndHashCode(of = "id")
 public class Cliente {
 
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @Column(unique = true, nullable = false)
     private String cpf;
+
+    @Column(nullable = false)
     private String nome;
-    private String email;
+
+    @Setter
+    @Column
     private String telefone;
+
+    @Setter
+    @Column
     private String logradouro;
+
+    @Setter
+    @Column
     private String bairro;
+
+    @Setter
+    @Column
     private String cidade;
+
+    @Setter
+    @Column
     private String estado;
+
+    @Setter
+    @Column
     private String cep;
-
-    public Long getId() {
-        return id;
-    }
-
-    public void setId(Long id) {
-        this.id = id;
-    }
-
-    public String getCpf() {
-        return cpf;
-    }
-
-    public void setCpf(String cpf) {
-        this.cpf = cpf;
-    }
-
-    public String getNome() {
-        return nome;
-    }
-
-    public void setNome(String nome) {
-        this.nome = nome;
-    }
-
-    public String getEmail() {
-        return email;
-    }
-
-    public void setEmail(String email) {
-        this.email = email;
-    }
-
-    public String getTelefone() {
-        return telefone;
-    }
-
-    public void setTelefone(String telefone) {
-        this.telefone = telefone;
-    }
-
-    public String getLogradouro() {
-        return logradouro;
-    }
-
-    public void setLogradouro(String logradouro) {
-        this.logradouro = logradouro;
-    }
-
-    public String getBairro() {
-        return bairro;
-    }
-
-    public void setBairro(String bairro) {
-        this.bairro = bairro;
-    }
-
-    public String getCidade() {
-        return cidade;
-    }
-
-    public void setCidade(String cidade) {
-        this.cidade = cidade;
-    }
-
-    public String getEstado() {
-        return estado;
-    }
-
-    public void setEstado(String estado) {
-        this.estado = estado;
-    }
-
-    public String getCep() {
-        return cep;
-    }
-
-    public void setCep(String cep) {
-        this.cep = cep;
-    }
 
     @Override
     public String toString() {
@@ -101,7 +50,6 @@ public class Cliente {
                 "id=" + id +
                 ", cpf='" + cpf + '\'' +
                 ", nome='" + nome + '\'' +
-                ", email='" + email + '\'' +
                 ", telefone='" + telefone + '\'' +
                 ", logradouro='" + logradouro + '\'' +
                 ", bairro='" + bairro + '\'' +

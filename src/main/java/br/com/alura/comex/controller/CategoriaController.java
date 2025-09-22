@@ -1,6 +1,5 @@
 package br.com.alura.comex.controller;
 
-import br.com.alura.comex.dao.CategoriaDao;
 import br.com.alura.comex.model.Categoria;
 import br.com.alura.comex.model.dto.CadastroCategoriaRequest;
 import br.com.alura.comex.model.dto.ListaCategoriaDTO;
@@ -15,10 +14,8 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 @RestController
-@RequestMapping("/categorias")
+@RequestMapping("/api/categorias")
 public class CategoriaController {
-
-    CategoriaDao categoriaDao = new CategoriaDao();
 
     @Autowired
     private CategoriaRepository categoriaRepository;

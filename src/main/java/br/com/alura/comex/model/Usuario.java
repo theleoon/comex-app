@@ -23,11 +23,14 @@ public class Usuario implements UserDetails {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(nullable = false)
+    @Column(nullable = false, unique = true)
     private String email;
 
     @Column(nullable = false)
     private String senha;
+
+    @OneToOne
+    private Cliente cliente;
 
     @Override
     public Collection<? extends GrantedAuthority> getAuthorities() {

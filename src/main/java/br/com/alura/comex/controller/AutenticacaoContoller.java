@@ -1,5 +1,6 @@
 package br.com.alura.comex.controller;
 
+import br.com.alura.comex.infra.security.DadosTokenJWT;
 import br.com.alura.comex.infra.security.TokenService;
 import br.com.alura.comex.model.Usuario;
 import br.com.alura.comex.model.dto.DadosAutenticacao;
@@ -30,6 +31,8 @@ public class AutenticacaoContoller {
         Authentication token = new UsernamePasswordAuthenticationToken(autenticacao.email(), autenticacao.senha());
         var authentication = manager.authenticate(token);
 
-        return ResponseEntity.ok(tokenService.gerarToken((Usuario) authentication.getPrincipal()));
+        var tokenJWT = tokenService.gerarToken((Usuario) authentication.getPrincipal());
+
+        return ResponseEntity.ok(new DadosTokenJWT(tokenJWT));
     }
 }
