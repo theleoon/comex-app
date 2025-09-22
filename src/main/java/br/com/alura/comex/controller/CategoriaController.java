@@ -19,7 +19,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 
 
 @RestController
-@RequestMapping("api/categorias")
+@RequestMapping("/api/categorias")
 public class CategoriaController {
     @Autowired 
     private CategoriaService categoriaService;

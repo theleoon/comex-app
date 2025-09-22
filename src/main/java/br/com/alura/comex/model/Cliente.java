@@ -35,4 +35,7 @@ public class Cliente {
     
     @Column(length = 8)
     private String cep;
+
+    @OneToOne(cascade = CascadeType.ALL, orphanRemoval = true)
+    @JoinColumn(name = "usuario_id", referencedColumnName = "id", nullable = false, unique = true) private Usuario usuario;
 }
