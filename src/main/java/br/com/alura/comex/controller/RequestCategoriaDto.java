@@ -2,12 +2,12 @@ package br.com.alura.comex.controller;
 
 import br.com.alura.comex.model.Categoria;
 import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.NotNull;
+import org.hibernate.validator.constraints.Length;
 
-public class RequestCategoria {
+public class RequestCategoriaDto {
 
-    @NotNull
     @NotBlank(message = "Campo não pode ser vazio")
+    @Length(min = 2, message = "Nome com no mínimo 2 caracteres")
     private String nome;
 
     public String getNome() {

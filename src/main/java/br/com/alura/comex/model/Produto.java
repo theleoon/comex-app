@@ -1,5 +1,6 @@
 package br.com.alura.comex.model;
 
+import jakarta.persistence.CascadeType;
 import jakarta.persistence.OneToOne;
 
 public class Produto {
@@ -10,7 +11,8 @@ public class Produto {
     private String descricao;
 
     private double preco;
-    @OneToOne
+
+    @OneToOne(cascade = { CascadeType.PERSIST, CascadeType.MERGE })
     private Categoria categoria;
 
     public Long getId() {

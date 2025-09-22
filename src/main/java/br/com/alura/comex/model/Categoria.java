@@ -1,8 +1,15 @@
 package br.com.alura.comex.model;
 
+import jakarta.persistence.*;
+
+@Entity
 public class Categoria {
 
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+
+    @Column(name = "nome", nullable = false, length = 50)
     private String nome;
 
     public Categoria(String nome) {

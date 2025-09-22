@@ -28,7 +28,7 @@ public class ProdutoDao {
             comando.execute();
             Long idGerado = DatabaseUtils.recuperaIdGerado(comando);
             produto.setId(idGerado);
-            
+
         } catch (SQLException e) {
             throw new RuntimeException("Erro ao salvar produto.", e);
         }
