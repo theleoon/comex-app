@@ -18,8 +18,9 @@ public class CategoriaService {
     }
 
     public void cadastrarCategoria(DadosCadastrarCategoria dados) {
+        String nomeCategoria = dados.nome().toUpperCase();
 
-        categoriaRepository.findByNome(dados.nome()).ifPresentOrElse(
+        categoriaRepository.findByNome(nomeCategoria).ifPresentOrElse(
                 categoriaExistente -> {
                     // Lógica se a categoria já existe
                     if (categoriaExistente.isStatus()) {
@@ -32,7 +33,7 @@ public class CategoriaService {
                 () -> {
                     // Lógica se a categoria não existe: cria uma nova.
                     Categoria categoria = new Categoria();
-                    categoria.setNome(dados.nome());
+                    categoria.setNome(nomeCategoria);
                     categoria.setStatus(true);
                     categoriaRepository.save(categoria);
                 });

@@ -22,10 +22,11 @@ public class ProdutoService {
     }
 
     public void cadastrarProduto(DadosCadastrarProduto dados) {
-        Categoria categoria = categoriaRepository.findByNome(dados.categoria().toUpperCase())
+        String nomeCategoria = dados.categoria().toUpperCase();
+        Categoria categoria = categoriaRepository.findByNome(nomeCategoria)
                 .orElseGet(() -> {
                     Categoria novaCategoria = new Categoria();
-                    novaCategoria.setNome(dados.categoria());
+                    novaCategoria.setNome(nomeCategoria);
                     novaCategoria.setStatus(true);
                     return categoriaRepository.save(novaCategoria);
                 });
@@ -33,17 +34,15 @@ public class ProdutoService {
         Optional<Produto> optionalProduto = produtoRepository.findByNome(dados.nome());
 
         if (optionalProduto.isPresent()) {
-            // Se o produto já existe, vamos atualizá-lo.
             Produto produtoExistente = optionalProduto.get();
-            if (produtoExistente.getCategorias().contains(categoria)) {
-                // Se a categoria já está associada, lançamos a exceção esperada.
+
+            if (produtoExistente.getCategorias().stream().anyMatch(c -> c.getId().equals(categoria.getId()))) {
                 throw new RuntimeException("Produto já cadastrado nessa categoria.");
             }
-            // Se não, adiciona a nova categoria ao produto existente.
+
             produtoExistente.adicionaCategoria(categoria);
             produtoRepository.save(produtoExistente);
         } else {
-            // Se o produto não existe, criamos um novo.
             Produto produtoNovo = new Produto(dados);
             produtoNovo.adicionaCategoria(categoria);
             produtoRepository.save(produtoNovo);
