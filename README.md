@@ -1,33 +1,34 @@
-# Desafio - Sistema de Gerenciamento de Produtos e Clientes 🛒
+# Sistema Comex - API de Gerenciamento
 
-## 🎯 Objetivo
-Desenvolver um sistema de gerenciamento de produtos e clientes em Java, aplicando **Orientação a Objetos** e **Boas Práticas de Desenvolvimento**.
+API RESTful desenvolvida em **Spring Boot** para o sistema Comex. A aplicação implementa um CRUD completo para gerenciamento de Clientes, Produtos, Categorias e Usuários.
 
-## 📝 Tarefas
+## 🎯 Resumo das Tarefas Implementadas
 
-### 1. "Mavenizar" o Projeto
-Transforme o projeto em um projeto Maven para facilitar a gestão de dependências e o build do projeto.
+### 1. CRUD de Produtos e Categorias com Validações
+- **Implementação**: Foram criados os endpoints REST (`POST`, `GET`, `PUT`, `DELETE`, `PATCH`) para o gerenciamento completo de `Produto` e `Categoria`.
+- **Soft Delete**: A exclusão de registros é feita de forma lógica (`ativo = false`), preservando o histórico de dados.
 
-#### Passos:
-1. Crie um arquivo `pom.xml` na raiz do projeto.
-2. Adicione as dependências necessárias, como `h2 connector` e `junit`.
-3. Configure o plugin do Maven para compilar e testar o projeto.
+### 2. Persistência de Dados com Spring Data JPA
+- **Implementação**: Foram criadas as interfaces `CategoriaRepository` e `ProdutoRepository` estendendo `JpaRepository`.
 
-### 2. Organizar o Projeto em Módulos
-Organize o projeto em módulos para melhorar a estrutura e a manutenção do código. Utilize o critério de agrupamento de código que achar mais coerente. Discuta com o professor na monitoria como podemos organizar um projeto seguindo *package by layer* e *package by feature*.
+### 3. Autenticação e Segurança com JWT
+- **Implementação**: A entidade `Usuario` foi criada para armazenar credenciais e associada ao `Cliente` através de um relacionamento `@OneToOne`.
 
-### 3. Execute as Classes de Teste
-Execute as classes de teste (`Testa*`). Todas têm erro, e você deve implementar corretamente o tratamento de exceção.
+### 4. Simplificação de Código e Princípio da Responsabilidade Única (SRP)
+- **Implementação**: As classes `ProdutoService` e `CategoriaService` foram refatoradas.
+- **Padrão Mapper**: A conversão entre Entidades e DTOs foi mantida nas classes `Mapper`, isolando essa responsabilidade e seguindo o padrão estabelecido.
 
-#### Passos:
-1. Identifique os erros nas classes de teste (ou em outro ponto do projeto).
-2. Implemente o tratamento de exceção adequado.
-3. Garanta que todos os testes passem sem erros.
+## 🛠️ Tecnologias e Padrões
+- **Framework**: Spring Boot
+- **Persistência**: Spring Data JPA, Hibernate, PostgreSQL
+- **Segurança**: Spring Security (JWT)
+- **Migrations**: Flyway
+- **Documentação**: Swagger (Springdoc)
+- **Testes**: JUnit 5 & Mockito
+- **Padrões**: Padrão DTO, Padrão Mapper, Soft Delete, Auditoria JPA
 
-### 4. Crie uma Exceção de Negócio
-Crie uma exceção de negócio e utilize-a quando uma entidade consultada por ID não for encontrada no banco de dados.
-
-#### Passos:
-1. Crie uma classe de exceção personalizada, por exemplo, `EntidadeNaoEncontradaException`.
-2. Lance essa exceção nos métodos de consulta por ID quando a entidade não for encontrada.
-3. Crie classes de teste para testar o lançamento correto da exceção.
+## 🚀 Como Executar
+1. **Banco de Dados**: Crie um banco PostgreSQL chamado `comex` e configure o usuário e senha no arquivo `application.properties`.
+2. **Executar a Aplicação**:
+   ```bash
+   mvn spring-boot:run
