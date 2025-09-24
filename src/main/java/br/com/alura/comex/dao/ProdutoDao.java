@@ -94,7 +94,7 @@ public class ProdutoDao {
                 if (!resultSet.wasNull()) {
                     Categoria categoria = monta(categoriaId, resultSet);
 
-                    produto.adicionaCategoria(categoria);
+                    produto.setCategoria(categoria);
                 }
             }
 
@@ -121,7 +121,8 @@ public class ProdutoDao {
 
         try (PreparedStatement comando = conexao.prepareStatement(sql)) {;
 
-            for (Categoria categoria : produto.getCategorias()) {
+            Categoria[] categorias = {produto.getCategoria()};
+            for (Categoria categoria : categorias) {
                 comando.setLong(1, produto.getId());
                 comando.setLong(2, categoria.getId());
                 comando.execute();
@@ -154,7 +155,7 @@ public class ProdutoDao {
                 if (!resultSet.wasNull()) {
                     Categoria categoria = monta(categoriaId, resultSet);
 
-                    produto.adicionaCategoria(categoria);
+                    produto.setCategoria(categoria);
                 }
             }
 
