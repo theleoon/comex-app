@@ -1,7 +1,17 @@
 package br.com.alura.comex.model;
 
+//import jakarta.persistence.Column;
+//import jakarta.persistence.Entity;
+//import jakarta.persistence.GeneratedValue;
+//import jakarta.persistence.GenerationType;
+//import jakarta.persistence.Id;
+
+//@Entity
 public class Cliente {
 
+    //@GeneratedValue(strategy = GenerationType.IDENTITY)
+    //@Id
+    //@Column(unique = true)
     private Long id;
 
     private String cpf;
