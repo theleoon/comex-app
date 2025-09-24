@@ -8,8 +8,8 @@ import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Component;
 import org.springframework.web.filter.OncePerRequestFilter;
 
-import br.com.alura.comex.repository.UsuarioRepository;
-import br.com.alura.comex.service.TokenService;
+import br.com.alura.comex.auth.TokenService;
+import br.com.alura.comex.auth.UsuarioRepository;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
