@@ -4,6 +4,7 @@ import br.com.alura.comex.model.Categoria;
 import br.com.alura.comex.model.dto.CadastroCategoriaRequest;
 import br.com.alura.comex.model.dto.ListaCategoriaDTO;
 import br.com.alura.comex.repository.CategoriaRepository;
+import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
@@ -28,6 +29,7 @@ public class CategoriaController {
     }
 
     @PostMapping
+    @SecurityRequirement(name = "bearer-key")
     public ResponseEntity<Object> cadastrarCategoria(@RequestBody @Valid CadastroCategoriaRequest dados) {
 
         System.out.println(dados);

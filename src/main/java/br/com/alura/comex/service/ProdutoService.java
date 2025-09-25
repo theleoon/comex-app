@@ -8,6 +8,8 @@ import br.com.alura.comex.repository.CategoriaRepository;
 import br.com.alura.comex.repository.ProdutoRepository;
 import br.com.alura.comex.infra.exception.ValidacaoException;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
 import java.util.HashSet;
@@ -28,6 +30,12 @@ public class ProdutoService {
     public List<ListaProdutoDTO> listarTodosProdutos() {
 
         return produtoRepository.findAll().stream().map(ListaProdutoDTO::new).toList();
+
+    }
+
+    public Page<ListaProdutoDTO> listarTodosProdutos(Pageable paginacao) {
+
+        return produtoRepository.findAll(paginacao).map(ListaProdutoDTO::new);
 
     }
 
