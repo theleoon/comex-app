@@ -1,7 +1,17 @@
-package br.com.alura.comex.model;
+package br.com.alura.comex.cliente;
 
+import br.com.alura.comex.usuario.Usuario;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.OneToOne;
+
+@Entity
 public class Cliente {
 
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
     private String cpf;
@@ -13,6 +23,30 @@ public class Cliente {
     private String cidade;
     private String estado;
     private String cep;
+
+    @OneToOne
+    private Usuario usuario;
+
+    public Cliente() {
+    }
+
+    public Cliente(String cpf, String nome, String email, String telefone, String logradouro, String bairro,
+            String cidade, String estado, String cep) {
+        this.cpf = cpf;
+        this.nome = nome;
+        this.email = email;
+        this.telefone = telefone;
+        this.logradouro = logradouro;
+        this.bairro = bairro;
+        this.cidade = cidade;
+        this.estado = estado;
+        this.cep = cep;
+    }
+
+    public static Cliente fromRecord(ClienteDTO record) {
+        return new Cliente(record.cpf(), record.nome(), record.email(), record.telefone(), record.logradouro(),
+                record.bairro(), record.cidade(), record.estado(), record.cep());
+    }
 
     public Long getId() {
         return id;
@@ -92,6 +126,14 @@ public class Cliente {
 
     public void setCep(String cep) {
         this.cep = cep;
+    }
+
+    public Usuario getUsuario() {
+        return usuario;
+    }
+
+    public void setUsuario(Usuario usuario) {
+        this.usuario = usuario;
     }
 
     @Override
