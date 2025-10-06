@@ -33,8 +33,7 @@ public class SecurityConfigurations {
                             session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                     // Autorizações
                     .authorizeHttpRequests(auth -> auth
-                            .requestMatchers(HttpMethod.POST, "/login").permitAll()
-                            .requestMatchers(HttpMethod.POST, "/login/init").permitAll()
+                            .requestMatchers("/login/**").permitAll()
                             .anyRequest().authenticated()
                     )
                     // Filtro customizado antes do UsernamePasswordAuthenticationFilter

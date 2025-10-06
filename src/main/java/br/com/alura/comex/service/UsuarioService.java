@@ -20,4 +20,8 @@ public class UsuarioService {
         usuarioRepository.save(new Usuario(login, encoder.encode(senha)));
     }
 
+    public Usuario findByLogin(String login) {
+        return usuarioRepository.findByLogin(login);
+    }
+
 }
