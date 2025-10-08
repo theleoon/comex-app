@@ -71,25 +71,22 @@ public class AuthController {
     }
 
     @PostMapping("/token/validate")
-    public ResponseEntity<Object> validateToken(@RequestBody String token) {
+    public ResponseEntity<Object> validateToken(@RequestBody TokenValidationRequest request) {
         Boolean isValid = Boolean.FALSE;
 
-        if (token == null) return ResponseEntity.status(HttpStatus.BAD_REQUEST).build();
+        if (request == null) return ResponseEntity.status(HttpStatus.BAD_REQUEST).build();
+        System.out.println("Token recebido: " + request);
 
         try {
-            var subject = tokenService.getSubject(token);
+            var subject = tokenService.getSubject(request.getToken());
             var usuario = usuarioService.findByLogin(subject);
-
-            System.out.println(usuario);
 
             if (usuario != null)
                 isValid = Boolean.TRUE;
-
         } catch (Exception e) {
             System.out.println(e);
             isValid = Boolean.FALSE;
         }
-
         return ResponseEntity.ok().body(new ResponseValidateToken(isValid));
     }
 }

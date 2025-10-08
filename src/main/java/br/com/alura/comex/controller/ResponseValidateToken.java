@@ -1,4 +1,4 @@
 package br.com.alura.comex.controller;
 
-public record ResponseValidateToken(Boolean isValid) {
+public record ResponseValidateToken(Boolean valido) {
 }
