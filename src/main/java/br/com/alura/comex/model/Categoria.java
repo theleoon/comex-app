@@ -1,31 +1,41 @@
 package br.com.alura.comex.model;
 
+
+import br.com.alura.comex.model.dto.CadastroCategoriaRequest;
+import jakarta.persistence.*;
+import jakarta.validation.Valid;
+import lombok.*;
+
+import java.util.HashSet;
+import java.util.Set;
+
+@Entity
+@NoArgsConstructor
+@AllArgsConstructor
+@EqualsAndHashCode(of = "id")
 public class Categoria {
 
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Getter
+    @Setter
     private Long id;
+
+    @Getter
+    @Setter
     private String nome;
 
-    public Long getId() {
-        return id;
-    }
+    @Getter
+    @Setter
+    private Boolean ativo;
 
-    public void setId(Long id) {
-        this.id = id;
-    }
+    @ManyToMany(mappedBy = "categorias")
+    private Set<Produto> produtos = new HashSet<>();
 
-    public String getNome() {
-        return nome;
-    }
+    public Categoria(CadastroCategoriaRequest dados) {
 
-    public void setNome(String nome) {
-        this.nome = nome;
-    }
+        this.nome = dados.nome();
+        this.ativo = dados.ativo();
 
-    @Override
-    public String toString() {
-        return "Categoria{" +
-                "id=" + id +
-                ", nome='" + nome + '\'' +
-                '}';
     }
 }
